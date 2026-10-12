@@ -32,6 +32,11 @@ a {
 
 	--leading-tight: 1.1;
 	--leading-relaxed: 1.5;
+
+	--space-small: 0.5rem;
+	--space-base: 1rem;
+	--space-large: 2rem;
+	--space-largest: 4rem;
 }
 
 /* Base */

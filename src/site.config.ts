@@ -1,8 +1,8 @@
 export const site = {
 	name: "Eva Evangelisti",
-	role: "Computer Science Graduate",
+	role: "Computer Science Master’s Student",
 	description:
-		"Computer Science graduate with a background in Philosophy, interested in Natural Language Processing.",
+		"Computer Science master's student with a background in Philosophy, interested in Natural Language Processing.",
 	email: "hi@evaevangelisti.me",
 	socials: {
 		github: "https://github.com/evaevangelisti",

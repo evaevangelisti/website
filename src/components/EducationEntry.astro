@@ -16,9 +16,13 @@ const { Content } = await render(entry);
 <article>
 	<h3>{title}</h3>
 	<p class="metadata">{institution} · {startYear} — {endYear}</p>
-	<div class="description">
-		<Content />
-	</div>
+	{
+		entry.body && (
+			<div class="description">
+				<Content />
+			</div>
+		)
+	}
 	{
 		grade && (
 			<p class="detail">
@@ -45,7 +49,7 @@ const { Content } = await render(entry);
 
 <style>
 	article + article {
-		margin-block-start: 2rem;
+		margin-block-start: var(--space-large);
 	}
 
 	h3 {
@@ -54,28 +58,28 @@ const { Content } = await render(entry);
 	}
 
 	.metadata {
-		margin-block-start: 0.5rem;
+		margin-block-start: var(--space-small);
 
 		font-size: var(--text-small);
 		color: var(--color-secondary);
 	}
 
 	.description {
-		margin-block-start: 1rem;
+		margin-block-start: var(--space-base);
 
 		line-height: var(--leading-relaxed);
 	}
 
 	.description :global(p + p) {
-		margin-block-start: 1rem;
+		margin-block-start: var(--space-base);
 	}
 
 	.detail {
-		margin-block-start: 0.5rem;
+		margin-block-start: var(--space-small);
 	}
 
 	.description + .detail {
-		margin-block-start: 1rem;
+		margin-block-start: var(--space-base);
 	}
 
 	.label {

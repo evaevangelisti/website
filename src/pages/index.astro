@@ -2,12 +2,17 @@
 import { getCollection } from "astro:content";
 
 import EducationEntry from "../components/EducationEntry.astro";
+import ExperienceEntry from "../components/ExperienceEntry.astro";
 import Section from "../components/Section.astro";
 import Layout from "../layouts/Layout.astro";
 import { site } from "../site.config";
 
 const education = (await getCollection("education")).sort(
 	(a, b) => b.data.startYear - a.data.startYear,
+);
+
+const experience = (await getCollection("experience")).sort((a, b) =>
+	b.data.startDate.localeCompare(a.data.startDate),
 );
 ---
 
@@ -20,6 +25,10 @@ const education = (await getCollection("education")).sort(
 			and philosophy. I try to keep both perspectives in dialogue.
 		</p>
 	</header>
+
+	<Section label="Experiences">
+		{experience.map((entry) => <ExperienceEntry entry={entry} />)}
+	</Section>
 
 	<Section label="Education">
 		{education.map((entry) => <EducationEntry entry={entry} />)}
@@ -46,19 +55,19 @@ const education = (await getCollection("education")).sort(
 	}
 
 	.role {
-		margin-block-start: 0.5rem;
+		margin-block-start: var(--space-small);
 
 		color: var(--color-secondary);
 	}
 
 	.bio {
-		margin-block-start: 1rem;
+		margin-block-start: var(--space-base);
 
 		line-height: var(--leading-relaxed);
 	}
 
 	.socials {
-		margin-block-start: 0.5rem;
+		margin-block-start: var(--space-small);
 
 		color: var(--color-secondary);
 	}

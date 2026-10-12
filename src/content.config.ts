@@ -22,4 +22,17 @@ const education = defineCollection({
 	}),
 });
 
-export const collections = { education };
+const experience = defineCollection({
+	loader: glob({ pattern: "**/*.md", base: "./src/content/experience" }),
+	schema: z.object({
+		title: z.string(),
+		company: z.string(),
+		startDate: z.string(),
+		endDate: z.string().optional(),
+	}),
+});
+
+export const collections = {
+	education,
+	experience,
+};
