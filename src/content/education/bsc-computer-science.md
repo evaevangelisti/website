@@ -11,4 +11,4 @@ thesis:
     language: "it"
 ---
 
-Foundation in computer science, with growing attention to natural language processing.
+Foundation in computer science, with a growing interest in natural language processing.
