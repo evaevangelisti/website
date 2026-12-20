@@ -35,7 +35,7 @@ const experience = (await getCollection("experience")).sort((a, b) =>
 	</Section>
 
 	<Section label="Contact">
-		<p>
+		<p class="email">
 			Get in touch at <a href={`mailto:${site.email}`}>{site.email}</a>.
 		</p>
 		<p class="socials">
@@ -50,7 +50,7 @@ const experience = (await getCollection("experience")).sort((a, b) =>
 
 <style>
 	h1 {
-		font-size: var(--text-largest);
+		font-size: clamp(2rem, 10vw, var(--text-largest));
 		font-weight: 400;
 	}
 
@@ -64,6 +64,10 @@ const experience = (await getCollection("experience")).sort((a, b) =>
 		margin-block-start: var(--space-base);
 
 		line-height: var(--leading-relaxed);
+	}
+
+	.email {
+		overflow-wrap: anywhere;
 	}
 
 	.socials {

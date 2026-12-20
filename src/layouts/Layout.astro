@@ -44,13 +44,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
 <style>
 	main {
+		--section-gap: clamp(2.4rem, 12vw, var(--space-largest));
+
 		display: flex;
 
 		flex-direction: column;
-		gap: var(--space-largest);
+		gap: var(--section-gap);
 
 		margin-inline: auto;
-		width: min(30rem, 100% - 4rem);
-		padding-block: 8rem;
+		width: min(30rem, 100% - var(--section-gap));
+		padding-block: calc(2 * var(--section-gap));
 	}
 </style>
